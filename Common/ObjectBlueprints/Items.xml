@@ -2,11 +2,11 @@
 <objects Encoding="utf-8">
     
     <object Name="Qud2077_CockatriceOptics" Inherits="BaseCyberneticsEquipment_4point">
-        <part Name="Physics" Weight="1" />
+        <part Name="Physics" Weight="0" />
         <part Name="Description" Short="TODO" />
         <part Name="Render" DisplayName='{{Y|"cockatrice" optics}}' Tile="Items/sw_transparent.bmp" ColorString="&amp;C" DetailColor="r" />
         <part Name="CyberneticsBaseItem" Slots="Face" Cost="4" BehaviorDescription="You are 10% more likely to score critical hits (standard chance is 5%)." />
-        <part Name="Qud2077_CyberneticsCritRangeModifier" Value="19" />
+        <part Name="Qud2077_CyberneticsCritRangeModifier" Value="2" />
         <!--<tag Name="StartingCybernetic:General" />-->
         <part Name="ItemElements" Elements="glass::3" />
     </object>
