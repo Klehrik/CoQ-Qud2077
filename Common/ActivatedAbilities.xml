@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<activatedabilities Encoding="utf-8">
+
+	<ability Command="Qud2077_CommandShortCircuit">
+		<description>
+			<p>You short circuit a robot or implanted creature up to <stat Name="Range" /> tiles away, dealing <stat Name="Damage" /> electrical damage and pulsing it for <stat Name="Pulse" /> turns.</p>
+			<br />
+			<statline Name="Cooldown" />
+		</description>
+		<UITile Tile="Abilities/abil_emergency_recomposite.bmp" Foreground="m" Detail="M" />
+	</ability>
+    
+</activatedabilities>

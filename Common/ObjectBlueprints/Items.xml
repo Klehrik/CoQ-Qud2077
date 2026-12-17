@@ -15,7 +15,7 @@
 		<part Name="Physics" Weight="2" />
 		<part Name="Description" Short="TODO" />
 		<part Name="Render" DisplayName='{{Y|cyberdeck}}' Tile="Items/sw_transparent.bmp" ColorString="&amp;C" DetailColor="r" />
-		<part Name="CyberneticsBaseItem" Slots="Head,Face,Hands" Cost="3" BehaviorDescription="You can remotely interact with turrets, mines, and security doors up to 12 tiles away (requires the appropriate security cards)." />
+		<part Name="CyberneticsBaseItem" Slots="Head,Face,Hands" Cost="3" BehaviorDescription="You can remotely interact with turrets, mines, and security doors up to 12 tiles away (requires the appropriate security cards). &#xA;&#xA;Activated. Cooldown 40. &#xA;You short circuit a robot or implanted creature up to 12 tiles away, dealing 4d4 electrical damage and pulsing it for 4d2 turns." />
 		<part Name="Qud2077_CyberneticsCyberdeck" />
 		<tag Name="CyberneticsOneOnly" />
 		<!--<tag Name="StartingCybernetic:General" />-->

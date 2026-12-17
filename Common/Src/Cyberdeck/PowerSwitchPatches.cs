@@ -41,8 +41,8 @@ namespace Klehrik_Qud2077
         }
 
         private static bool modifiedWords = false;
-        private static string OGVerb;
-        private static string OGPreposition;
+        private static string OGVerb = "";
+        private static string OGPreposition = "";
         private const string NewVerb = "send";
         private const string NewPreposition = "a signal to";
 
