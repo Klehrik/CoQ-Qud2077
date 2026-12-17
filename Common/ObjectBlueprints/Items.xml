@@ -15,7 +15,7 @@
 		<part Name="Physics" Weight="2" />
 		<part Name="Description" Short="TODO" />
 		<part Name="Render" DisplayName='{{Y|cyberdeck}}' Tile="Items/sw_transparent.bmp" ColorString="&amp;C" DetailColor="r" />
-		<part Name="CyberneticsBaseItem" Slots="Head,Face,Hands" Cost="3" BehaviorDescription="You can remotely interact with turrets and mines up to 8 tiles away." />
+		<part Name="CyberneticsBaseItem" Slots="Head,Face,Hands" Cost="3" BehaviorDescription="You can remotely interact with turrets, mines, and security doors up to 12 tiles away (requires the appropriate security cards)." />
 		<part Name="Qud2077_CyberneticsCyberdeck" />
 		<tag Name="CyberneticsOneOnly" />
 		<!--<tag Name="StartingCybernetic:General" />-->

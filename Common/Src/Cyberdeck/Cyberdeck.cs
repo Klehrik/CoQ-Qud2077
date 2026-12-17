@@ -9,7 +9,7 @@ namespace XRL.World.Parts
     public class Qud2077_CyberneticsCyberdeck : IPart
     {
         public const string RangePropertyKey = "Qud2077_CyberdeckRange";
-        private const int baseRange = 8;
+        private const int baseRange = 12;
 
         public override bool SameAs(IPart p)
         {
