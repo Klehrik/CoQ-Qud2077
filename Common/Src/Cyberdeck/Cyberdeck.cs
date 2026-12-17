@@ -24,9 +24,9 @@ namespace XRL.World.Parts
 
         public Qud2077_CyberneticsCyberdeck()
         {
-            RangeComputeScaling  = 100f / Range / 14.99f;   // +1 every 15 compute
-            DamageComputeScaling = 100f / 19.99f;           // +1 every 20 compute
-            PulseComputeScaling  = 100f / 29.99f;           // +1 every 30 compute
+            RangeComputeScaling  = 100.01f / 20 / Range;  // +1 every 20 compute
+            DamageComputeScaling = 100.01f / 15;          // +1 every 15 compute
+            PulseComputeScaling  = 100.01f / 20;          // +1 every 20 compute
         }
 
         public override bool SameAs(IPart p)
@@ -40,12 +40,13 @@ namespace XRL.World.Parts
                 || ID == ImplantedEvent.ID
                 || ID == UnimplantedEvent.ID
                 || ID == GetShortDescriptionEvent.ID
+                || ID == EndTurnEvent.ID
                 || ID == BeforeAbilityManagerOpenEvent.ID;
         }
 
         public override bool HandleEvent(ImplantedEvent E)
         {
-            E.Actor.SetIntProperty(RangePropertyKey, Range);
+            SetRangeProperty(E.Actor);
             ActivatedAbilityID = E.Actor.AddDynamicCommand(out commandId, "Qud2077_CommandShortCircuit", "Short Circuit", "Cybernetics");
             return base.HandleEvent(E);
         }
@@ -63,10 +64,27 @@ namespace XRL.World.Parts
             return base.HandleEvent(E);
         }
 
+        public override bool HandleEvent(EndTurnEvent E)
+        {
+            var actor = ParentObject?.Implantee;
+            if (actor != null)
+            {
+                SetRangeProperty(actor);
+            }
+            return base.HandleEvent(E);
+        }
+
         public override bool HandleEvent(BeforeAbilityManagerOpenEvent E)
         {
             DescribeMyActivatedAbility(ActivatedAbilityID, CollectStats, ParentObject?.Implantee);
             return base.HandleEvent(E);
+        }
+
+        public void SetRangeProperty(GameObject actor)
+        {
+            int compute = GetAvailableComputePowerEvent.GetFor(actor);
+            int range = (int)(Range * (100f + compute * RangeComputeScaling) / 100f);
+            actor.SetIntProperty(RangePropertyKey, range);
         }
 
         public void CollectStats(StatCollector stats)
