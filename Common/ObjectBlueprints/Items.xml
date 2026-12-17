@@ -10,5 +10,16 @@
         <!--<tag Name="StartingCybernetic:General" />-->
         <part Name="ItemElements" Elements="glass::3" />
     </object>
+
+	<object Name="Qud2077_Cyberdeck" Inherits="BaseCyberneticsEquipment_3point">
+		<part Name="Physics" Weight="2" />
+		<part Name="Description" Short="TODO" />
+		<part Name="Render" DisplayName='{{Y|cyberdeck}}' Tile="Items/sw_transparent.bmp" ColorString="&amp;C" DetailColor="r" />
+		<part Name="CyberneticsBaseItem" Slots="Head,Face,Hands" Cost="3" BehaviorDescription="TODO" />
+		<part Name="Qud2077_CyberneticsCyberdeck" />
+		<tag Name="CyberneticsOneOnly" />
+		<!--<tag Name="StartingCybernetic:General" />-->
+		<!--<part Name="ItemElements" Elements="glass::3" />-->
+	</object>
 	
 </objects>
