@@ -2,8 +2,12 @@
 using System.Collections.Generic;
 using XRL.World;
 using XRL.World.Parts;
+using XRL.World.Parts.Mutation;
 using XRL.World.Capabilities;
 using XRL.Templates;
+using XRL.UI;
+using XRL.Rules;
+using XRL.World.Effects;
 
 namespace XRL.World.Parts
 {
@@ -16,16 +20,20 @@ namespace XRL.World.Parts
 
         public int Range = 12;
         public string Damage = "4d4";
+        public string Daze = "2d2";
         public string Pulse = "4d2";
+        public int Cooldown = 40;
 
         public float RangeComputeScaling;
         public float DamageComputeScaling;
+        public float DazeComputeScaling;
         public float PulseComputeScaling;
 
         public Qud2077_CyberneticsCyberdeck()
         {
             RangeComputeScaling  = 100.01f / 20 / Range;  // +1 every 20 compute
-            DamageComputeScaling = 100.01f / 15;          // +1 every 15 compute
+            DamageComputeScaling = 100.01f / 20;          // +1 every 20 compute
+            DazeComputeScaling   = 100.01f / 30;          // +1 every 30 compute
             PulseComputeScaling  = 100.01f / 20;          // +1 every 20 compute
         }
 
@@ -41,13 +49,14 @@ namespace XRL.World.Parts
                 || ID == UnimplantedEvent.ID
                 || ID == GetShortDescriptionEvent.ID
                 || ID == EndTurnEvent.ID
-                || ID == BeforeAbilityManagerOpenEvent.ID;
+                || ID == BeforeAbilityManagerOpenEvent.ID
+                || ID == CommandEvent.ID;
         }
 
         public override bool HandleEvent(ImplantedEvent E)
         {
             SetRangeProperty(E.Actor);
-            ActivatedAbilityID = E.Actor.AddDynamicCommand(out commandId, "Qud2077_CommandShortCircuit", "Short Circuit", "Cybernetics");
+            ActivatedAbilityID = E.Actor.AddDynamicCommand(out commandId, "Qud2077_CommandShortCircuit", "Short Circuit", "Cybernetics", IsAttack: true);
             return base.HandleEvent(E);
         }
 
@@ -80,9 +89,24 @@ namespace XRL.World.Parts
             return base.HandleEvent(E);
         }
 
+        public override bool HandleEvent(CommandEvent E)
+        {
+            if (E.Actor == ParentObject?.Implantee)
+            {
+                if (E.Command == commandId)
+                {
+                    if (!ShortCircuit(E.Actor))
+                    {
+                        return false;
+                    }
+                }
+            }
+            return base.HandleEvent(E);
+        }
+
         public void SetRangeProperty(GameObject actor)
         {
-            int compute = GetAvailableComputePowerEvent.GetFor(actor);
+            var compute = GetAvailableComputePowerEvent.GetFor(actor);
             int range = (int)(Range * (100f + compute * RangeComputeScaling) / 100f);
             actor.SetIntProperty(RangePropertyKey, range);
         }
@@ -90,13 +114,88 @@ namespace XRL.World.Parts
         public void CollectStats(StatCollector stats)
         {
             ActivatedAbilityEntry ability = MyActivatedAbility(ActivatedAbilityID, ParentObject?.Implantee);
-            int range = stats.CollectComputePowerAdjustUp(ability, "Range", Range, RangeComputeScaling);
-            int damageBonus = stats.CollectComputePowerAdjustUp(ability, "Damage", 1, DamageComputeScaling) - 1;
-            int pulseBonus = stats.CollectComputePowerAdjustUp(ability, "Pulse duration", 1, PulseComputeScaling) - 1;
+            var range = stats.CollectComputePowerAdjustUp(ability, "Range", Range, RangeComputeScaling);
+            var damageBonus = stats.CollectComputePowerAdjustUp(ability, "Damage", 1, DamageComputeScaling) - 1;
+            var dazeBonus = stats.CollectComputePowerAdjustUp(ability, "Daze duration", 1, DazeComputeScaling) - 1;
+            var pulseBonus = stats.CollectComputePowerAdjustUp(ability, "Pulse duration", 1, PulseComputeScaling) - 1;
             stats.Set("Range", range, range != Range, range - Range);
             stats.Set("Damage", Damage + (damageBonus != 0 ? $"+{damageBonus}" : ""), damageBonus != 0, damageBonus);
+            stats.Set("Daze", Daze + (dazeBonus != 0 ? $"+{dazeBonus}" : ""), dazeBonus != 0, dazeBonus);
             stats.Set("Pulse", Pulse + (pulseBonus != 0 ? $"+{pulseBonus}" : ""), pulseBonus != 0, pulseBonus);
-            stats.CollectCooldownTurns(ability, 40);
+            stats.CollectCooldownTurns(ability, Cooldown);
+        }
+
+        public bool ShortCircuit(GameObject actor)
+        {
+            // Referenced from `SunderMind` and `CyberneticsHighFidelityMatterRecompositer`
+            var cell = new Teleportation
+            {
+                ParentObject = actor,
+                Level = 10
+            }.PickDestinationCell(80, IgnoreLOS: true, RequireCombat: true, Label: "Short Circuit", Snap: true);
+            if (cell == null)
+            {
+                return false;
+            }
+
+            // Get valid target from objects in cell
+            var gameObject = cell.GetCombatTarget(ParentObject, IgnoreFlight: true, IgnoreAttackable: false, IgnorePhase: false, 5);
+            if (gameObject == null
+                || gameObject.Brain == null)
+            {
+                gameObject = cell.GetFirstObjectWithPart("Brain");
+            }
+
+            // Check if final target is valid (robot or implanted creature)
+            if (gameObject == null
+                || (gameObject.GetTag("Robot") != "true" && gameObject.GetInstalledCybernetics().Count <= 0))
+            {
+                if (actor.IsPlayer())
+                {
+                    Popup.ShowFail("There's no shortable target there.");
+                }
+                return false;
+            }
+
+            // Confirm prompt for player
+            if (gameObject == actor
+                && gameObject.IsPlayer()
+                && Popup.ShowYesNo("Are you sure you want to short yourself?") == DialogResult.No)
+            {
+                return false;
+            }
+
+            var compute = GetAvailableComputePowerEvent.GetFor(actor);
+            int damage  = Stat.Roll(Damage) + (int)((100f + compute * DamageComputeScaling) / 100f);
+            int daze    = Stat.Roll(Daze)   + (int)((100f + compute * DazeComputeScaling)   / 100f);
+            int pulse   = Stat.Roll(Pulse)  + (int)((100f + compute * PulseComputeScaling)  / 100f);
+
+            gameObject.TakeDamage(ref damage, Attributes: "Electric", Attacker: actor, Message: null);
+
+            if (actor.IsPlayer() && gameObject.IsPlayer())
+            {
+                EmitMessage($"{{{{G|You short-circuit yourself for {damage} electric damage!}}}}");
+            }
+            else
+            {
+                "=attacker.Does:short-circuit= =target.the.name= for =damage= electric damage!"
+                    .StartReplace()
+                    .SetArgument("attacker", actor)
+                    .SetArgument("target", gameObject)
+                    .SetArgument("damage", damage)
+                    .Color("G")
+                    .EmitMessage();
+            }
+
+            gameObject.ApplyEffect(new Dazed(daze));
+            gameObject.ApplyEffect(new ElectromagneticPulsed(pulse));
+
+            gameObject.ParticleBlip("&W*");
+            gameObject.Sparksplatter();
+
+            actor.CooldownActivatedAbility(ActivatedAbilityID, Cooldown);
+            ParentObject.ModIntProperty("ActivatedAbilityCommandsProcessed", 1);
+            return true;
         }
     }
 }

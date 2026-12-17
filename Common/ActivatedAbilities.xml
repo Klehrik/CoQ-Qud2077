@@ -3,7 +3,7 @@
 
 	<ability Command="Qud2077_CommandShortCircuit">
 		<description>
-			<p>You short circuit a robot or implanted creature up to <stat Name="Range" /> tiles away, dealing <stat Name="Damage" /> electrical damage and pulsing it for <stat Name="Pulse" /> turns.</p>
+			<p>You short-circuit a robot or implanted creature up to <stat Name="Range" /> tiles away, dealing <stat Name="Damage" /> electrical damage, dazing it for <stat Name="Daze" /> turns, and pulsing it for <stat Name="Pulse" /> turns.</p>
 			<br />
 			<statline Name="Cooldown" />
 		</description>
