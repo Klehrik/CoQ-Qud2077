@@ -7,7 +7,7 @@
 			<br />
 			<statline Name="Cooldown" />
 		</description>
-		<UITile Tile="Abilities/abil_emergency_recomposite.bmp" Foreground="m" Detail="M" />
+		<UITile Tile="Qud2077/Abilities/ShortCircuit.png" Foreground="c" Detail="y" />
 	</ability>
     
 </activatedabilities>

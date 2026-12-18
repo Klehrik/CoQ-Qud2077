@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using HarmonyLib;
 using XRL.World;
+using XRL.World.Capabilities;
 using XRL.World.Parts;
 
 namespace XRL.World.Parts
@@ -20,7 +21,8 @@ namespace XRL.World.Parts
         {
             return base.WantEvent(ID, cascade)
                 || ID == ImplantedEvent.ID
-                || ID == UnimplantedEvent.ID;
+                || ID == UnimplantedEvent.ID
+                || ID == GetShortDescriptionEvent.ID;
         }
 
         public override bool HandleEvent(ImplantedEvent E)
@@ -35,11 +37,19 @@ namespace XRL.World.Parts
             return base.HandleEvent(E);
         }
 
+        public override bool HandleEvent(GetShortDescriptionEvent E)
+        {
+            ComputePower.CompoundComputePowerRulesLine(E.Postfix, ParentObject);
+            return base.HandleEvent(E);
+        }
+
         public override bool HandleEvent(GetWeaponMeleeAttacksEvent E)
         {
             if (E.Intrinsic && E.Actor == ParentObject.Implantee)
             {
-                E.AddAttack(Chance, 0, 0, Primary: true, Source: typeof(Qud2077_CyberneticsMicrorotors), Type: "Qud2077_CyberneticsMicrorotors");
+                var compute = GetAvailableComputePowerEvent.GetFor(E.Actor);
+                var chance = (int)(Chance * (100f + compute) / 100f);
+                E.AddAttack(chance, 0, 0, Primary: true, Source: typeof(Qud2077_CyberneticsMicrorotors), Type: "Qud2077_CyberneticsMicrorotors");
             }
             return base.HandleEvent(E);
         }
