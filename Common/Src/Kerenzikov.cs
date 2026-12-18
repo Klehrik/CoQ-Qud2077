@@ -12,7 +12,7 @@ namespace XRL.World.Parts
     [Serializable]
     public class Qud2077_CyberneticsKerenzikov : IPart
     {
-        public int CritBonus = 25;
+        public int CritBonus;
         public float CritBonusComputeScaling = 100.01f / 2;  // +1% per 2 compute
 
         internal bool EnableCritEvent = false;

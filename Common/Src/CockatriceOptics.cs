@@ -1,15 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using HarmonyLib;
 using XRL.World;
 using XRL.World.Parts;
 
 namespace XRL.World.Parts
 {
     [Serializable]
-    public class Qud2077_CyberneticsExtraMeleeAttack : IPart
+    public class Qud2077_CyberneticsCockatriceOptics : IPart
     {
-        public int Chance;
+        public int CritBonus;
 
         public override bool SameAs(IPart p)
         {
@@ -25,21 +24,21 @@ namespace XRL.World.Parts
 
         public override bool HandleEvent(ImplantedEvent E)
         {
-            E.Actor.RegisterEvent(this, GetWeaponMeleeAttacksEvent.ID);
+            E.Actor.RegisterEvent(this, GetCriticalThresholdEvent.ID);
             return base.HandleEvent(E);
         }
 
         public override bool HandleEvent(UnimplantedEvent E)
         {
-            E.Actor.UnregisterEvent(this, GetWeaponMeleeAttacksEvent.ID);
+            E.Actor.UnregisterEvent(this, GetCriticalThresholdEvent.ID);
             return base.HandleEvent(E);
         }
 
-        public override bool HandleEvent(GetWeaponMeleeAttacksEvent E)
+        public override bool HandleEvent(GetCriticalThresholdEvent E)
         {
-            if (E.Intrinsic && E.Actor == ParentObject.Implantee)
+            if (E.Attacker == ParentObject.Implantee)
             {
-                E.AddAttack(Chance, 0, 0, Primary: true, Source: typeof(Qud2077_CyberneticsExtraMeleeAttack), Type: "Qud2077_CyberneticsExtraMeleeAttack");
+                E.Threshold -= CritBonus;
             }
             return base.HandleEvent(E);
         }
@@ -49,7 +48,7 @@ namespace XRL.World.Parts
             var actor = ParentObject?.Implantee;
             if (actor != null)
             {
-                actor.RegisterEvent(this, GetWeaponMeleeAttacksEvent.ID);
+                actor.RegisterEvent(this, GetCriticalThresholdEvent.ID);
             }
         }
 

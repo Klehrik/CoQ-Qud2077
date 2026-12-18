@@ -6,7 +6,7 @@
         <part Name="Description" Short="TODO" />
         <part Name="Render" DisplayName='{{Y|"cockatrice" optics}}' Tile="Items/sw_transparent.bmp" ColorString="&amp;C" DetailColor="r" />
         <part Name="CyberneticsBaseItem" Slots="Face" Cost="4" BehaviorDescription="You are 10% more likely to score critical hits (standard chance is 5%)." />
-        <part Name="Qud2077_CyberneticsCritRangeModifier" Value="2" />
+        <part Name="Qud2077_CyberneticsCockatriceOptics" CritBonus="2" />
 		<part Name="ItemElements" Elements="glass::3" />
 		<tag Name="CyberneticsOneOnly" />
     </object>
@@ -26,7 +26,7 @@
 		<part Name="Description" Short="TODO" />
 		<part Name="Render" DisplayName='{{Y|kerenzikov}}' Tile="Items/sw_transparent.bmp" ColorString="&amp;C" DetailColor="r" />
 		<part Name="CyberneticsBaseItem" Slots="Head,Body,Back" Cost="2" BehaviorDescription="Immediately after a Juke, the next missile weapon you fire has no action cost and is 25% more likely to score a critical hit (applies to all missile weapons fired with Akimbo)." />
-		<part Name="Qud2077_CyberneticsKerenzikov" />
+		<part Name="Qud2077_CyberneticsKerenzikov" CritBonus="25" />
 		<part Name="ItemElements" Elements="circuitry::3" />
 		<tag Name="CyberneticsOneOnly" />
 	</object>
@@ -36,7 +36,7 @@
 		<part Name="Description" Short="TODO" />
 		<part Name="Render" DisplayName='{{Y|microrotors}}' Tile="Items/sw_transparent.bmp" ColorString="&amp;C" DetailColor="r" />
 		<part Name="CyberneticsBaseItem" Slots="Hands" Cost="3" BehaviorDescription="Whenever you make a melee attack, there's a 15% chance you immediately make a second attack for free." />
-		<part Name="Qud2077_CyberneticsExtraMeleeAttack" Chance="15" />
+		<part Name="Qud2077_CyberneticsMicrorotors" Chance="15" />
 		<part Name="ItemElements" Elements="circuitry::3" />
 		<tag Name="CyberneticsOneOnly" />
 	</object>

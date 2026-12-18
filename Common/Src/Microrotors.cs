@@ -1,21 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
+using HarmonyLib;
 using XRL.World;
 using XRL.World.Parts;
 
 namespace XRL.World.Parts
 {
     [Serializable]
-    public class Qud2077_CyberneticsCritRangeModifier : IPart
+    public class Qud2077_CyberneticsMicrorotors : IPart
     {
-        public int Value;
+        public int Chance;
 
         public override bool SameAs(IPart p)
         {
-            if ((p as Qud2077_CyberneticsCritRangeModifier).Value != Value)
-            {
-                return false;
-            }
             return base.SameAs(p);
         }
 
@@ -28,21 +25,21 @@ namespace XRL.World.Parts
 
         public override bool HandleEvent(ImplantedEvent E)
         {
-            E.Actor.RegisterEvent(this, GetCriticalThresholdEvent.ID);
+            E.Actor.RegisterEvent(this, GetWeaponMeleeAttacksEvent.ID);
             return base.HandleEvent(E);
         }
 
         public override bool HandleEvent(UnimplantedEvent E)
         {
-            E.Actor.UnregisterEvent(this, GetCriticalThresholdEvent.ID);
+            E.Actor.UnregisterEvent(this, GetWeaponMeleeAttacksEvent.ID);
             return base.HandleEvent(E);
         }
 
-        public override bool HandleEvent(GetCriticalThresholdEvent E)
+        public override bool HandleEvent(GetWeaponMeleeAttacksEvent E)
         {
-            if (E.Attacker == ParentObject.Implantee)
+            if (E.Intrinsic && E.Actor == ParentObject.Implantee)
             {
-                E.Threshold -= Value;
+                E.AddAttack(Chance, 0, 0, Primary: true, Source: typeof(Qud2077_CyberneticsMicrorotors), Type: "Qud2077_CyberneticsMicrorotors");
             }
             return base.HandleEvent(E);
         }
@@ -52,7 +49,7 @@ namespace XRL.World.Parts
             var actor = ParentObject?.Implantee;
             if (actor != null)
             {
-                actor.RegisterEvent(this, GetCriticalThresholdEvent.ID);
+                actor.RegisterEvent(this, GetWeaponMeleeAttacksEvent.ID);
             }
         }
 
