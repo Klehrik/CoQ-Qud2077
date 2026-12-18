@@ -19,5 +19,15 @@
 		<tag Name="CyberneticsOneOnly" />
 		<part Name="ItemElements" Elements="circuitry::4" />
 	</object>
+
+	<object Name="Qud2077_Kerenzikov" Inherits="BaseCyberneticsEquipment_2point">
+		<part Name="Physics" Weight="0" />
+		<part Name="Description" Short="TODO" />
+		<part Name="Render" DisplayName='{{Y|kerenzikov}}' Tile="Items/sw_transparent.bmp" ColorString="&amp;C" DetailColor="r" />
+		<part Name="CyberneticsBaseItem" Slots="Head,Body,Back" Cost="2" BehaviorDescription="Following a Juke, the next missile weapon you fire has no action cost and is 25% more likely to score a critical hit (applies to all missile weapons fired with Akimbo)." />
+		<part Name="Qud2077_CyberneticsKerenzikov" />
+		<tag Name="CyberneticsOneOnly" />
+		<part Name="ItemElements" Elements="circuitry::3" />
+	</object>
 	
 </objects>

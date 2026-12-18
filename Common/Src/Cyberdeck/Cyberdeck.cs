@@ -4,10 +4,10 @@ using XRL.World;
 using XRL.World.Parts;
 using XRL.World.Parts.Mutation;
 using XRL.World.Capabilities;
+using XRL.World.Effects;
 using XRL.Templates;
 using XRL.UI;
 using XRL.Rules;
-using XRL.World.Effects;
 
 namespace XRL.World.Parts
 {
@@ -31,10 +31,10 @@ namespace XRL.World.Parts
 
         public Qud2077_CyberneticsCyberdeck()
         {
-            RangeComputeScaling  = 100.01f / 20 / Range;  // +1 every 20 compute
-            DamageComputeScaling = 100.01f / 20;          // +1 every 20 compute
-            DazeComputeScaling   = 100.01f / 30;          // +1 every 30 compute
-            PulseComputeScaling  = 100.01f / 20;          // +1 every 20 compute
+            RangeComputeScaling  = 100.01f / 20 / Range;  // +1 per 20 compute
+            DamageComputeScaling = 100.01f / 20;          // +1 per 20 compute
+            DazeComputeScaling   = 100.01f / 30;          // +1 per 30 compute
+            PulseComputeScaling  = 100.01f / 20;          // +1 per 20 compute
         }
 
         public override bool SameAs(IPart p)
@@ -166,9 +166,9 @@ namespace XRL.World.Parts
             }
 
             var compute = GetAvailableComputePowerEvent.GetFor(actor);
-            int damage  = Stat.Roll(Damage) + (int)((100f + compute * DamageComputeScaling) / 100f);
-            int daze    = Stat.Roll(Daze)   + (int)((100f + compute * DazeComputeScaling)   / 100f);
-            int pulse   = Stat.Roll(Pulse)  + (int)((100f + compute * PulseComputeScaling)  / 100f);
+            int damage  = Stat.Roll(Damage) + (int)((100f + compute * DamageComputeScaling) / 100f) - 1;
+            int daze    = Stat.Roll(Daze)   + (int)((100f + compute * DazeComputeScaling)   / 100f) - 1;
+            int pulse   = Stat.Roll(Pulse)  + (int)((100f + compute * PulseComputeScaling)  / 100f) - 1;
 
             gameObject.TakeDamage(ref damage, Attributes: "Electric", Attacker: actor, Message: null);
 

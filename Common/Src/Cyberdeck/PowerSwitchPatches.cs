@@ -6,7 +6,7 @@ using XRL.World.Parts;
 //using XRL.World.Anatomy;
 //using Qud.API;
 
-namespace Klehrik_Qud2077
+namespace Qud2077.Cyberdeck
 {
     [HarmonyPatch(typeof(PowerSwitch))]
     public class PowerSwitchPatch

@@ -6,7 +6,7 @@ using HarmonyLib;
 using XRL.World;
 using XRL.World.Parts;
 
-namespace Klehrik_Qud2077
+namespace Qud2077.Cyberdeck
 {
     [HarmonyPatch(typeof(Door))]
     public class DoorPatch

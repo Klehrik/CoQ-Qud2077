@@ -47,6 +47,15 @@ namespace XRL.World.Parts
             return base.HandleEvent(E);
         }
 
+        public override void Register(GameObject Object, IEventRegistrar Registrar)
+        {
+            var actor = ParentObject?.Implantee;
+            if (actor != null)
+            {
+                actor.RegisterEvent(this, GetCriticalThresholdEvent.ID);
+            }
+        }
+
         public override bool AllowStaticRegistration()
         {
             return true;
