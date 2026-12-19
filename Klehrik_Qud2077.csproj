@@ -13,4 +13,9 @@
     </Reference>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Common\Textures\Qud2077\Cybernetics\" />
+    <Folder Include="Common\Textures\Qud2077\Abilities\" />
+  </ItemGroup>
+
 </Project>

@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using HarmonyLib;
 using XRL.World;
-using XRL.World.Capabilities;
 using XRL.World.Parts;
+using XRL.World.Capabilities;
 
 namespace XRL.World.Parts
 {
