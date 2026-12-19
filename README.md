@@ -8,3 +8,5 @@ Recently finished 2077 and got inspired enough to port some chrome over.
 May receive more additions in the future.  
 
 Developed on Diaspora branch; untested on Stable.  
+
+[List of additions](https://github.com/Klehrik/CoQ-Qud2077/wiki/Cybernetics)
