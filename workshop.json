@@ -1,8 +1,8 @@
 {
   "WorkshopId": 3859071587,
   "Title": "Qud 2077",
-  "Description": "",
-  "Tags": "Beta,Cybernetic,Ability",
+  "Description": "Adds several cybernetics adapted from Cyberpunk 2077.  \r\n\r\nRecently finished 2077 and got inspired enough to port some chrome over.  \r\nMay receive more additions in the future.  \r\n\r\n[url=https://github.com/Klehrik/CoQ-Qud2077/wiki/Cybernetics]List of additions[/url]  \r\n[url=https://github.com/Klehrik/CoQ-Qud2077]GitHub[/url]  ",
+  "Tags": "Stable,Beta,Cybernetic,Ability",
   "Visibility": "0",
   "ImagePath": "preview.png"
 }
