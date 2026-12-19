@@ -1,4 +1,4 @@
-# [Qud2077](https://steamcommunity.com/sharedfiles/filedetails/?id=3859071587)
+# [Qud 2077](https://steamcommunity.com/sharedfiles/filedetails/?id=3859071587)
 
 <img width="256" height="256" alt="preview" src="https://github.com/user-attachments/assets/65a8e14a-75d0-4045-a554-fe5178da2021" />
 
