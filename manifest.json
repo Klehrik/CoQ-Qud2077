@@ -4,11 +4,19 @@
     "description": "Adds several cybernetics adapted from Cyberpunk 2077.",
     "version": "1.0.0",
     "author": "Klehrik",
-    "tags": "Beta, Cybernetic, Ability",
+    "tags": "Stable,Beta,Cybernetic,Ability",
     "PreviewImage": "preview.png",
     "Directories": [
         {
             "Path": "/Common/"
+        },
+        {
+            "Path": "/Stable/",
+            "Build": "<2.0.213.23"
+        },
+        {
+            "Path": "/Beta/",
+            "Build": ">=2.0.213.23"
         }
     ]
 }
